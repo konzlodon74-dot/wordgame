@@ -1,0 +1,105 @@
+/* style.css — Ladder Swap's look: warm paper, chunky letter tiles, big readable type. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f6ecd9;
+  color: #2b2118;
+  min-height: 100vh;
+}
+
+#app { max-width: 880px; margin: 0 auto; padding: 28px 20px 40px; }
+
+header { text-align: center; }
+header h1 {
+  font-size: 52px;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #7a3b12;
+  text-transform: uppercase;
+}
+.tagline { font-size: 20px; font-style: italic; color: #6b543a; margin: 6px 0 20px; }
+
+#howto {
+  background: #fff8ea;
+  border: 2px solid #d9b98a;
+  border-radius: 14px;
+  padding: 14px 22px 6px;
+  margin-bottom: 22px;
+}
+#howto h2 { margin: 4px 0 8px; font-size: 24px; color: #7a3b12; }
+#howto li { font-size: 17px; line-height: 1.5; margin-bottom: 6px; }
+
+#board {
+  background: #fffdf6;
+  border: 2px solid #d9b98a;
+  border-radius: 14px;
+  padding: 18px 22px 20px;
+  box-shadow: 0 4px 0 #e3cda3;
+}
+
+#levelBar {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px dashed #d9b98a; padding-bottom: 8px; margin-bottom: 12px;
+}
+#levelName { font-size: 26px; font-weight: bold; color: #7a3b12; }
+#levelMeta { font-size: 16px; color: #6b543a; }
+
+#goalRow {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: 18px; margin-bottom: 14px;
+}
+.goalLabel { text-transform: uppercase; font-size: 13px; letter-spacing: 1px; color: #8a6d4a; }
+.goalWord {
+  font-family: "Courier New", monospace; font-weight: bold; font-size: 28px;
+  letter-spacing: 4px; background: #f1e2c4; border: 2px solid #d9b98a;
+  border-radius: 8px; padding: 2px 12px;
+}
+.arrow { font-size: 24px; color: #7a3b12; }
+
+#chain { list-style: none; margin: 0 0 10px; padding: 0; }
+#chain li {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 6px;
+  font-family: "Courier New", monospace; font-weight: bold; font-size: 26px; letter-spacing: 5px;
+}
+#chain .tile {
+  display: inline-block; min-width: 40px; text-align: center;
+  background: #fff8ea; border: 2px solid #c9a86a; border-radius: 8px; padding: 4px 0;
+}
+#chain .tile.changed { background: #ffd97a; border-color: #b8860b; }
+#chain .tile.swapped { background: #b7e3c0; border-color: #3f7d4e; }
+#chain .rungNote { font-family: Georgia, serif; font-size: 14px; letter-spacing: 0; color: #8a6d4a; }
+#chain li.current .tile { border-color: #7a3b12; box-shadow: 0 0 0 2px #ffd97a; }
+
+#message { font-size: 19px; min-height: 26px; margin: 10px 0; color: #4a3826; }
+#message.error { color: #a02c12; }
+#message.win { color: #2e6b34; font-weight: bold; font-size: 22px; }
+
+#moveForm { display: flex; gap: 8px; flex-wrap: wrap; }
+#wordInput {
+  flex: 1 1 200px; font-size: 26px; letter-spacing: 5px; text-transform: uppercase;
+  font-family: "Courier New", monospace; font-weight: bold;
+  padding: 8px 12px; border: 2px solid #c9a86a; border-radius: 8px; background: #fff8ea;
+}
+button {
+  font-family: Georgia, serif; font-size: 17px; cursor: pointer;
+  background: #7a3b12; color: #fff8ea; border: none; border-radius: 8px; padding: 10px 18px;
+}
+button:hover { background: #93501d; }
+button:disabled { background: #c9b896; cursor: default; }
+#undoBtn, #hintBtn, #restartBtn { background: #a67c44; }
+#undoBtn:hover, #hintBtn:hover, #restartBtn:hover { background: #b98f56; }
+
+#scoreRow { display: flex; gap: 24px; margin-top: 14px; font-size: 18px; color: #4a3826; }
+#starsLabel { color: #b8860b; font-size: 22px; letter-spacing: 2px; }
+
+#levelNav {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 16px; border-top: 1px dashed #d9b98a; padding-top: 12px;
+}
+#levelNav button { background: #a67c44; }
+#progressLabel { font-size: 16px; color: #6b543a; }
+
+footer { text-align: center; color: #8a6d4a; font-size: 15px; margin-top: 22px; }

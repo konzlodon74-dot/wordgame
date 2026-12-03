@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladder Swap — a word-climbing game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>Ladder Swap</h1>
+    <p class="tagline">Climb from word to word, one letter at a time.</p>
+  </header>
+
+  <section id="howto" aria-label="How to play">
+    <h2>How to play</h2>
+    <ul>
+      <li><strong>Goal:</strong> turn the start word into the target word.</li>
+      <li><strong>Each move:</strong> change exactly <em>one</em> letter — or use the twist:
+        <em>swap two neighbouring letters</em> (FORM → FROM). Every step must be a real word
+        in the game's dictionary.</li>
+      <li><strong>Controls:</strong> type a word and press Enter (or click Climb).
+        Undo takes back a rung. Hint shows the next word on a known path.</li>
+      <li><strong>Scoring:</strong> finish at or under par for 3 stars. Fewer moves, more stars.</li>
+    </ul>
+  </section>
+
+  <section id="board" aria-label="Game board">
+    <div id="levelBar">
+      <span id="levelName"></span>
+      <span id="levelMeta"></span>
+    </div>
+    <div id="goalRow">
+      <span class="goalLabel">Start</span>
+      <span id="startWord" class="goalWord"></span>
+      <span class="arrow">➜</span>
+      <span class="goalLabel">Target</span>
+      <span id="targetWord" class="goalWord"></span>
+    </div>
+    <ol id="chain"></ol>
+    <p id="message" role="status" aria-live="polite"></p>
+    <form id="moveForm">
+      <input id="wordInput" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" aria-label="Your next word">
+      <button id="climbBtn" type="submit">Climb</button>
+      <button id="undoBtn" type="button">Undo</button>
+      <button id="hintBtn" type="button">Hint</button>
+      <button id="restartBtn" type="button">Restart</button>
+    </form>
+    <div id="scoreRow">
+      <span id="movesLabel"></span>
+      <span id="swapsLabel"></span>
+      <span id="starsLabel"></span>
+    </div>
+    <div id="levelNav">
+      <button id="prevBtn" type="button">◀ Prev level</button>
+      <span id="progressLabel"></span>
+      <button id="nextBtn" type="button">Next level ▶</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Ladder Swap — an original word game. No network, no install: just climb.</p>
+  </footer>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
